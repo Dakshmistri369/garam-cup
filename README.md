@@ -2,6 +2,12 @@
 
 An interactive WebGL 2 coffee story in four scroll-controlled scenes for **Garam Cup Classic**. The jar turns toward the camera, a smiling host twists the lid off as roasted beans hover between the cap and the glass, the camera moves in on a single roasted bean, and a glossy red Garam Cup mug appears with a latte art heart in the foam.
 
+## Website Preview
+
+![Garam Cup Classic interactive website walkthrough](assets/garam-cup-preview.gif)
+
+- **Full HD Walkthrough Video**: [assets/garam-cup-demo.mp4](assets/garam-cup-demo.mp4) (`1280×720`, 24 fps H.264)
+
 ## Features
 
 - **Custom WebGL 2 3D Scene**: Procedural jar, lid, coffee beans, and ceramic mug geometry rendered with custom GLSL shaders (`source/geometry.js`, `source/opening.js`, `source/scene.js`, `source/shaders.js`).
