@@ -1,0 +1,22 @@
+# Dependencies & build caches
+node_modules/
+.cache/
+.parcel-cache/
+dist/
+build/
+
+# Vercel local state
+.vercel/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Archives & OS/editor artifacts
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

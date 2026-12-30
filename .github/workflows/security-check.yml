@@ -1,0 +1,35 @@
+name: Security & Integrity Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate vercel.json
+        run: python3 -c "import json; json.load(open('vercel.json'))"
+
+      - name: Validate SVG files
+        run: |
+          python3 -c "
+          import xml.etree.ElementTree as ET
+          for f in ['wordmark.svg', 'heart.svg']:
+              ET.parse(f)
+          "
+
+      - name: Check for accidental secrets or env files
+        run: |
+          if find . -maxdepth 3 \( -name '.env' -o -name '*.pem' -o -name '*.key' \) | grep -q .; then
+            echo "Sensitive file detected in repository!"
+            exit 1
+          fi
